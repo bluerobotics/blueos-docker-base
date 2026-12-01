@@ -59,6 +59,7 @@ GST_MESON_OPTIONS_DEFAULT=(
     -D doc=disabled
     -D ges=disabled
     -D gpl=enabled
+    -D gst-plugins-bad:fdkaac=disabled
     -D gst-plugins-bad:libde265=enabled
     -D gst-plugins-bad:nvcodec=enabled
     -D gst-plugins-bad:openh264=disabled
