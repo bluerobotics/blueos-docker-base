@@ -319,6 +319,19 @@ for attempt in $(seq 1 "$NINJA_MAX_RETRIES"); do
     echo "Build attempt $attempt/$NINJA_MAX_RETRIES failed, retrying remaining targets..."
 done
 
+# Ship the license files of GStreamer and of every subproject built with it,
+# the binaries alone do not satisfy the LGPL/GPL/MIT notice requirements.
+# Search two levels deep and keep the paths: libcamera keeps its texts in LICENSES/
+# and gst-devtools in validate/
+GST_LICENSES_DIR="$GST_INSTALL_DIR"/usr/local/share/licenses
+for project in "$GST_BUILD_DIR"/subprojects/*/; do
+    project=$(basename "$project")
+    mkdir -p "$GST_LICENSES_DIR"/"$project"
+    (cd subprojects/"$project" && find . -maxdepth 2 -type f \( -iname 'COPYING*' -o -iname 'LICENSE*' \
+        -o -iname 'NOTICE*' -o -path './LICENSES/*' \) -exec cp --parents -t "$GST_LICENSES_DIR"/"$project" {} +)
+    rmdir --ignore-fail-on-non-empty "$GST_LICENSES_DIR"/"$project"
+done
+
 # Pre-install RTSP helpers
 GST_RTSP_HELPERS=(
     test-mp4
