@@ -19,6 +19,7 @@ wget $REMOTE_BINARY_URL
 tar xzf ./*.tar.gz
 
 cp gping /usr/bin/gping
+wget https://raw.githubusercontent.com/orf/gping/${VERSION}/LICENSE -P /usr/share/licenses/gping/
 
 # Go to original folder
 cd -
