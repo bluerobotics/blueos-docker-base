@@ -13,3 +13,4 @@ fi
 
 wget $REMOTE_BINARY_URL -O /usr/bin/simple-http-server
 chmod +x /usr/bin/simple-http-server
+wget https://raw.githubusercontent.com/TheWaWaR/simple-http-server/${VERSION}/LICENSE -P /usr/share/licenses/simple-http-server/
