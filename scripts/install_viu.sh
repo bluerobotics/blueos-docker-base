@@ -13,3 +13,4 @@ fi
 
 wget $REMOTE_BINARY_URL -O /usr/bin/viu
 chmod +x /usr/bin/viu
+wget https://raw.githubusercontent.com/patrickelectric/viu/${VERSION}/LICENSE-MIT -P /usr/share/licenses/viu/
